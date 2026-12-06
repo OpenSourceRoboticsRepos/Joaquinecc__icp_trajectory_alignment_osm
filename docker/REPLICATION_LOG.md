@@ -110,7 +110,8 @@ gt_as_odom        07      0.00      1.78      0.00      1.99          -         
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2026/repos/Joaquinecc__icp_trajectory_alignment_osm
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/Joaquinecc__icp_trajectory_alignment_osm.git
+cd Joaquinecc__icp_trajectory_alignment_osm
 docker build --progress=plain -t osrr/joaquinecc__icp_trajectory_alignment_osm:demo .
 docker/fetch_kitti.sh /scratch 04 07          # or reuse an existing KITTI odometry layout
 docker run --rm --name osrr_osmalign --cpus 3 -u $(id -u):$(id -g) -e HOME=/tmp \
