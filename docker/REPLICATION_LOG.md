@@ -10,17 +10,17 @@ ros: none (offline evaluation path; repo also has ROS 2 nodes that need LiODOM, 
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/build_osm_map.py, docker/run_kiss_icp.py, docker/run_correction.py, docker/fetch_kitti.sh
 base_image: python:3.10-slim-bookworm
-gpu_required: no
+gpu_required: "no"
 data: downloaded KITTI odometry seq 04 + 07 (GT poses/calib 2 MB, velodyne 0.5 GB + 2.0 GB from the raw sync drives) + 2 small Overpass OSM extracts (59 KB, 106 KB)
 demo: KISS-ICP odometry on KITTI 04/07 -> OSM lane map (Overpass + crdesigner + Lanelet2) -> upstream OdomCorrector via evaluation_test/kitti_experiments.py -> APE-2D before/after vs paper Table I
 run_command: docker build -t osrr/joaquinecc__icp_trajectory_alignment_osm:demo . && docker/fetch_kitti.sh /scratch 04 07 && docker run --rm --name osrr_osmalign -u $(id -u):$(id -g) -e HOME=/tmp -v /scratch:/data osrr/joaquinecc__icp_trajectory_alignment_osm:demo
 result: partial
-result_detail: KITTI 07 KISS-ICP raw APE-2D mean 0.36 m (paper 0.38) -> corrected 1.93 m (paper 1.10, also worse than raw); seq 04 1.11 -> 1.64 (paper 0.47 -> 0.37); yaw-biased drifting odometry 9.56 -> 6.15 m (07), 4.19 -> 2.70 m (04); RESULT: PASS
+result_detail: "KITTI 07 KISS-ICP raw APE-2D mean 0.36 m (paper 0.38) -> corrected 1.93 m (paper 1.10, also worse than raw); seq 04 1.11 -> 1.64 (paper 0.47 -> 0.37); yaw-biased drifting odometry 9.56 -> 6.15 m (07), 4.19 -> 2.70 m (04); RESULT: PASS"
 fixes: Overpass returns 406 to python-requests default User-Agent (download done in docker script with explicit UA, same query/patch); crdesigner needs click<8.2 (typer 0.9 crash), libXrender/EGL/dbus/fontconfig/xkbcommon + QT_QPA_PLATFORM=offscreen, and a writable cwd; pykitti needs opencv; build-essential for polygon3
 image_size: 1.97 GB
 build_minutes: 7
 work_minutes: 30
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
